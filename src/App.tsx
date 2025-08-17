@@ -47,7 +47,6 @@ function App() {
           Start Your Game
         </h1>
         
-        {/* Game Board */}
         <div className="grid grid-cols-3 gap-8 md:p-6 bg-white/5 backdrop-blur-lg 
                         rounded-2xl border border-white/10 shadow-lg md:ml-0">
           {gameBoard.map((ele, index) => (
@@ -57,12 +56,13 @@ function App() {
                bg-white/10 border border-white/20 rounded-xl 
                hover:bg-white/20 hover:scale-105 
                transition-all duration-200 ease-in-out"
-    onClick={() => {
+    onClick={(e : React.MouseEvent<HTMLButtonElement>) => {
+      e.preventDefault();
       if (gameBoard[index] === "") {
         const newGameBoard = [...gameBoard];
         newGameBoard[index] = turn;
         setGameBoard(newGameBoard);
-        setTurn(turn === "X" ? "O" : "X"); // toggle turn
+        setTurn(turn === "X" ? "O" : "X");
       }
     }}
     disabled={isGameOver || ele !== ""}
@@ -73,12 +73,13 @@ function App() {
         </div>
 
         <button className="mt-10 py-3 rounded-xl font-semibold tracking-wide 
-                           bg-white/10 border border-white/20 text-gray-200 
-                           hover:bg-white/20 hover:scale-105 transition-all duration-200 flex items-center justify-center"
-                           onClick={() => {
-                            setGameBoard(Array(9).fill(""));
-                            setTurn("X");
-                            setIsGameOver(false);
+          bg-white/10 border border-white/20 text-gray-200 
+          hover:bg-white/20 hover:scale-105 transition-all duration-200 flex items-center justify-center"
+          onClick={(e : React.MouseEvent<HTMLButtonElement>) => {
+          e.preventDefault();
+          setGameBoard(Array(9).fill(""));
+          setTurn("X");
+          setIsGameOver(false);
         }}>
           Reset Game
         </button>
